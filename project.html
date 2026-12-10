@@ -949,6 +949,137 @@ button{
 const projects = [
 
 /* =========================================================
+   00 — DISTORIA: QUANTUM SHRINK (WEB GAME)
+========================================================= */
+
+{
+    id:"distoria-quantum-shrink",
+
+    title:"Distoria: Quantum Shrink",
+
+    short:"QS",
+
+    status:"Released · Playable in browser",
+
+    type:"3D Puzzle Adventure · Web Game",
+
+    role:"Solo Game Designer & Developer",
+
+    lookLink:"https://karthikeyan078.github.io/Distoria/",
+
+    lookLabel:"Play the game",
+
+    summary:
+    "A third-person puzzle adventure that runs in the web browser. Shrunk to 1.8 cm, Liyan has until sunrise to cross a giant office and grow back to full size using the Phase Grip, a gauntlet that moves mass between objects.",
+
+    lead:
+    "Liyan stayed late at the office. He only needed Peter’s computer for five minutes. Then Peter’s secret machine switched on, and Liyan woke up 1.8 cm tall. At sunrise the change becomes permanent; before then, he has to cross a giant office and grow back to his real size. Distoria: Quantum Shrink is a 3D puzzle adventure I designed and built solo for the web browser, rebuilt from the game design document of my original Distoria VR project.",
+
+
+    challenge:[
+
+        "Turning an unfinished VR project into a game that could actually be finished by one developer.",
+
+        "Running a full 3D adventure, with cutscenes, voice and five checkpoints, inside a browser tab without long downloads.",
+
+        "Designing puzzles around a single rule: mass can only be moved between objects, never created.",
+
+        "Making one game playable with keyboard and mouse, a game controller and touch screens.",
+
+        "Supporting two languages, English and Tamil, across text, instructions and voice."
+
+    ],
+
+
+    solutions:[
+
+        "<strong>Phase Grip.</strong> Siphon (hold right mouse) pulls mass out of an object so it shrinks, and stores it in the gauntlet. Pour (hold left mouse) pushes stored mass into an object so it grows. Players turn everyday things into stairs, bridges and tools, and can snap an object back to its size or lock it.",
+
+        "<strong>A miniature world.</strong> The office is built in centimetres with Liyan 1.8 cm tall. Liyan uses simple box-based physics with step-up, climbing and pushing. Players climb cables, ride a paper plane and slip inside Peter’s PC, a motherboard landscape of RAM-stick canyons, a capacitor forest and a spinning CPU fan.",
+
+        "<strong>Friendly things turned hostile.</strong> Sweepy the robot cleaner, Qubit the cat and a flying security drone patrol the office. Their calm cyan and green lights turn red when they lock on, and the drone only sees motion: stand still in its light and you are furniture.",
+
+        "<strong>Light enough for the web.</strong> Built with Three.js. Sound effects are synthesised with WebAudio and textures are drawn on canvas, so there are no audio or texture files to load. Props are built from rounded shapes and merged so a whole room costs only a few draw calls. A film look (focus blur, glow, colour grade, vignette, grain) runs only during cutscenes.",
+
+        "<strong>Story and systems.</strong> An opening film narrated by Liyan, task cutscenes, voiced dialogue with the browser’s speech as a fallback, a journal of clues and 25 hidden logs, holographic mini-games on the Phase Emitter, and a working fake operating system on Peter’s monitor.",
+
+        "<strong>Everyone can play.</strong> Controller input and on-screen touch controls press the same keys as the keyboard, so every level works with all three. The whole game can be switched to Tamil, and options cover sound, video quality, key remapping and on-screen help."
+
+    ],
+
+
+    process:[
+
+        "October 2025: started Distoria as a VR project focused on traversal and physical interaction.",
+
+        "Scaled the idea down and moved it from VR to PC.",
+
+        "Paused the project after burnout and moved on to UnSeen.",
+
+        "Found the original game design document and rebuilt the game from it as a web game.",
+
+        "Built the five checkpoints: The Calibration File, Stop the Phase Emitter, Inside the PC, Retrieve the Safe Chip and Restore the Phase Emitter.",
+
+        "Added voice, Tamil language support, controller and touch input, then tested and released it, 403 days after the project began."
+
+    ],
+
+
+    technologies:[
+
+        "Three.js",
+
+        "JavaScript",
+
+        "WebAudio",
+
+        "Web Browser",
+
+        "Game Design",
+
+        "Puzzle Design",
+
+        "Enemy AI",
+
+        "Controller & Touch Input",
+
+        "Localization (Tamil)"
+
+    ],
+
+
+    gallery:[
+    ["Images/Projects/DistoriaQS/share.jpg", "Distoria: Quantum Shrink"]
+],
+
+
+    credits:[
+
+        ["Designed and developed by", ["Karthikeyan RV"]],
+
+        ["Characters and animations", ["Mixamo (Adobe)"]],
+
+        ["Audio", [
+            "Music and sound effects: made for the game",
+            "English voices: Kokoro TTS (Apache 2.0)",
+            "Tamil voices: Sarvam AI"
+        ]],
+
+        ["3D models", [
+            "“Drone” by 31415926, Sketchfab, CC BY 4.0",
+            "“Robot vacuum Cleaner Rob-vac” by darkfrei, Sketchfab, CC BY 4.0",
+            "“Cat Model and Animation” by LostBoyz2078, Sketchfab, CC BY-NC 4.0"
+        ]],
+
+        ["Built with", ["Three.js (MIT licence)"]],
+
+        ["Fonts", ["Rajdhani, Inter, Roboto Mono, Orbitron, Share Tech Mono, Caveat and Anek Tamil (Google Fonts, SIL Open Font License)"]]
+
+    ]
+},
+
+
+/* =========================================================
    01 — UNSEEN
 ========================================================= */
 
@@ -1691,6 +1822,33 @@ function makeProject(project){
                 </div>
 
 
+
+                <!-- =====================================
+                     CREDITS (only for projects that have them)
+                ====================================== -->
+
+                ${project.credits ? `
+                <div class="project-block">
+
+                    <h2 class="section-title">
+                        Credits
+                    </h2>
+
+                    <div class="rule"></div>
+
+                    ${project.credits.map(
+                        ([heading, lines])=>`
+
+                        <p class="body-text">
+                            <strong>${heading}</strong><br>
+                            ${lines.join("<br>")}
+                        </p>
+
+                    `).join("")}
+
+                </div>` : ""}
+
+
             </div>
 
 
@@ -1714,7 +1872,7 @@ function makeProject(project){
                 >
 
                     <span>
-                        Have a look
+                        ${project.lookLabel || "Have a look"}
                     </span>
 
                     <span class="look-arrow">
