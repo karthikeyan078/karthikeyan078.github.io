@@ -99,7 +99,6 @@
     font-size:16px;
     line-height:1.6;
     overflow-x:hidden;
-    cursor:none;
   }
   @media (max-width:900px){ body{cursor:auto;} }
   a{color:inherit;text-decoration:none;}
@@ -1305,6 +1304,71 @@
   .stat .num{font-size:1.6rem;}
   .filter-btn{padding:8px 13px;}
 }
+
+/* ---------- Accessibility: keyboard focus + reduced motion ---------- */
+a:focus-visible, button:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible{
+  outline:2px solid #ffffff;
+  outline-offset:3px;
+  box-shadow:0 0 0 5px rgba(0,0,0,.65);
+  border-radius:4px;
+}
+/* Unfinished posts stay in the code but are hidden until they are written */
+.is-draft{display:none !important;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto !important;}
+  *, *::before, *::after{
+    animation-duration:.01ms !important;
+    animation-delay:0s !important;
+    transition-delay:0s !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+  .reveal{opacity:1 !important; transform:none !important;}
+  #cursor, #cursor-ring{display:none !important;}
+}
+
+/* ---------- Hero: latest release (highlighted, under the buttons) ---------- */
+.hero-new{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:12px;margin-top:22px;
+  padding:10px 18px 10px 10px;border-radius:999px;background:var(--white);color:var(--black);
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-decoration:none;
+  box-shadow:0 0 0 1px rgba(255,255,255,.6), 0 10px 40px -6px rgba(255,255,255,.55);
+  opacity:0;animation:riseIn .9s 1s ease forwards, heroNewGlow 2.8s 2s ease-in-out infinite;
+  transition:transform .25s ease, box-shadow .25s ease;}
+.hero-new strong{font-weight:700;}
+.hero-new b{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;
+  background:var(--black);color:var(--white);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:10px;}
+.hero-new b i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;
+  animation:heroNewDot 1.4s ease-in-out infinite;}
+.hero-new-arrow{font-size:14px;transition:transform .25s ease;}
+/* light sweep across the pill */
+.hero-new::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(0,0,0,.12),transparent);
+  transform:skewX(-20deg);animation:heroNewShine 3.5s 2.2s ease-in-out infinite;}
+.hero-new:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #fff, 0 14px 50px -4px rgba(255,255,255,.8);}
+.hero-new:hover .hero-new-arrow{transform:translate(2px,-2px);}
+@keyframes heroNewGlow{0%,100%{box-shadow:0 0 0 1px rgba(255,255,255,.6),0 10px 40px -6px rgba(255,255,255,.55);}
+  50%{box-shadow:0 0 0 1px #fff,0 10px 55px -2px rgba(255,255,255,.85);}}
+@keyframes heroNewDot{0%,100%{opacity:1;}50%{opacity:.35;}}
+@keyframes heroNewShine{0%{left:-60%;}45%,100%{left:130%;}}
+@media (max-width:900px){
+  .hero-new{font-size:11px;gap:10px;padding:8px 14px 8px 8px;text-align:left;}
+}
+@media (max-width:420px){
+  .hero-new-text{font-size:10.5px;letter-spacing:.02em;}
+}
+
+/* ---------- Project cards: role / type line ---------- */
+.project-meta{margin:-2px 0 12px;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;}
+.project-play{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--white);color:var(--black);font-weight:600;letter-spacing:.04em;}
+
+/* ---------- Contact: copy email + resume ---------- */
+.contact-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;}
+.contact-copy{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid rgba(255,255,255,.18);
+  border-radius:999px;font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--white);
+  transition:border-color .25s ease, background .25s ease;}
+.contact-copy:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.06);}
+.contact-email-cta{overflow-wrap:anywhere;}
 </style>
 </head>
 <body>
@@ -1413,6 +1477,13 @@
 
         </div>
 
+        <!-- Latest release (highlighted) -->
+        <a class="hero-new" href="https://karthikeyan078.github.io/Distoria/" target="_blank" rel="noopener">
+          <b><i aria-hidden="true"></i>New</b>
+          <span class="hero-new-text">Play my latest game: <strong>Distoria: Quantum Shrink</strong></span>
+          <span class="hero-new-arrow" aria-hidden="true">↗</span>
+        </a>
+
       </div>
 
 
@@ -1424,13 +1495,13 @@
 <div class="hud-frame" id="heroPhoto">
 
   <img
-    src="Images/Hero/Karthi_Idl.png"
+    src="Images/Hero/Karthi_Idl.webp"
     alt="Karthi (Karthikeyan R V), game developer – pixel-art portrait"
     class="hero-portrait hero-static"
   >
 
   <img
-    src="Images/Hero/Karthi_Smile1.png"
+    src="Images/Hero/Karthi_Smile1.webp"
     alt=""
     class="hero-portrait hero-hover"
   >
@@ -1505,7 +1576,7 @@
     <div class="about-grid">
       <div class="photo-frame reveal">
           <img
-            src="Images/Hero/Karthi_Casual.png"
+            src="Images/Hero/Karthi_Casual.webp"
             alt="Karthi (Karthikeyan R V), Unreal Engine game developer"
             class="about-portrait"
             loading="lazy"
@@ -1827,6 +1898,7 @@
 
         <div class="project-body">
           <div class="project-title">Distoria: Quantum Shrink</div>
+          <div class="project-meta">Solo Developer · Web Game · Three.js<span class="project-play">▶ Play now</span></div>
 
           <p class="project-desc">
             A 3D puzzle adventure you can play in the browser. Shrunk to 1.8 cm,
@@ -1847,6 +1919,7 @@
 
         <div class="project-body">
           <div class="project-title">UnSeen</div>
+          <div class="project-meta">Gameplay Programmer · Stealth · Unreal Engine</div>
 
           <p class="project-desc">
             A story-driven third-person stealth game where household objects transform
@@ -1861,12 +1934,13 @@
       <!-- DISTORIA -->
       <a class="project-card reveal" href="project.html?project=distoria">
         <div class="project-media">
-          <img src="Images/General/Distoria_Crop.png" alt="Distoria" loading="lazy">
+          <img src="Images/General/Distoria_Crop.webp" alt="Distoria" loading="lazy">
           <div class="scanlines"></div>
         </div>
 
         <div class="project-body">
           <div class="project-title">Distoria</div>
+          <div class="project-meta">VR / Gameplay Programmer · VR · Unreal Engine</div>
 
           <p class="project-desc">
             A VR exploration and adventure game featuring immersive traversal —
@@ -1886,6 +1960,7 @@
 
         <div class="project-body">
           <div class="project-title">Little Nightmare Camera System</div>
+          <div class="project-meta">Gameplay Programmer · Camera System · Unreal Engine</div>
 
           <p class="project-desc">
             A recreation of the dynamic camera system from Little Nightmares, with
@@ -1905,6 +1980,7 @@
 
         <div class="project-body">
           <div class="project-title">Gauntlet of the Knight</div>
+          <div class="project-meta">Gameplay Programmer · Platformer · Unreal Engine</div>
 
           <p class="project-desc">
             A medieval precision platformer emphasizing skill-based movement, with
@@ -1917,12 +1993,13 @@
       <!-- POUCH OF TIMS -->
       <a class="project-card reveal" href="project.html?project=pouch-of-tims">
         <div class="project-media">
-          <img src="Images/General/POT.png" alt="Pouch of Tims" loading="lazy">
+          <img src="Images/General/POT.webp" alt="Pouch of Tims" loading="lazy">
           <div class="scanlines"></div>
         </div>
 
         <div class="project-body">
           <div class="project-title">Pouch of Tims</div>
+          <div class="project-meta">Gameplay Programmer · 2.5D Adventure</div>
 
           <p class="project-desc">
             A 2.5D adventure pouch's adventure game with multiple gameplay systems built to enhance the
@@ -1942,6 +2019,7 @@
 
         <div class="project-body">
           <div class="project-title">VR Simulation Projects</div>
+          <div class="project-meta">VR Developer · Educational VR · Unreal Engine</div>
 
           <p class="project-desc">
             A collection of educational VR experiences for institutions — Sona
@@ -2198,7 +2276,7 @@
 
   <div class="blog-thumb">
 
-    <img src="Images/Blogs/Gp.png" alt="My journey into Unreal Engine development" loading="lazy">
+    <img src="Images/Blogs/Gp.webp" alt="My journey into Unreal Engine development" loading="lazy">
 
     <span class="blog-cat">
       Unreal Engine
@@ -2242,7 +2320,7 @@
       >
 
         <div class="blog-thumb">
-          <img src="Images/Blogs/GPS.png" alt="Building gameplay systems in Unreal Engine" loading="lazy">
+          <img src="Images/Blogs/GPS.webp" alt="Building gameplay systems in Unreal Engine" loading="lazy">
 
           <span class="blog-cat">
             Game Dev
@@ -2287,7 +2365,7 @@
       >
 
         <div class="blog-thumb">
-        <img src="Images/Blogs/BP_VS_C.png" alt="Unreal Engine Blueprint vs C++" loading="lazy">
+        <img src="Images/Blogs/BP_VS_C.webp" alt="Unreal Engine Blueprint vs C++" loading="lazy">
           <span class="blog-cat">
             Programming
           </span>
@@ -2326,7 +2404,7 @@
 
       <a
         href="blog.html?post=ai-systems"
-        class="blog-card reveal"
+        class="blog-card is-draft reveal"
         data-cat="ai"
       >
 
@@ -2370,7 +2448,7 @@
 
       <a
         href="blog.html?post=unreal-optimization"
-        class="blog-card reveal"
+        class="blog-card is-draft reveal"
         data-cat="unreal"
       >
 
@@ -2419,7 +2497,7 @@
       >
 
         <div class="blog-thumb">
-            <img src="Images/Blogs/VR.png" alt="Building VR experiences in Unreal Engine" loading="lazy">
+            <img src="Images/Blogs/VR.webp" alt="Building VR experiences in Unreal Engine" loading="lazy">
           <span class="blog-cat">
             VR
           </span>
@@ -2463,7 +2541,7 @@
       >
 
         <div class="blog-thumb">
-<img src="Images/Blogs/GDev.png" alt="My learning journey in game development" loading="lazy">
+<img src="Images/Blogs/GDev.webp" alt="My learning journey in game development" loading="lazy">
           <span class="blog-cat">
             Game Dev
           </span>
@@ -2524,6 +2602,15 @@
         karthikeyan010304@gmail.com
         <span>↗</span>
       </a>
+
+      <div class="contact-actions">
+        <button type="button" class="contact-copy" id="copyEmail" data-email="karthikeyan010304@gmail.com">
+          Copy email
+        </button>
+        <a class="contact-copy" href="https://drive.google.com/file/d/1k8FG23EIvSpQDhHJN2bo1j8NfpeBMjwS/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+          ↓ Resume
+        </a>
+      </div>
     </div>
 
     <!-- Main Contact Area -->
@@ -2691,14 +2778,28 @@
 /* ---------- Preloader ---------- */
 const preloader = document.getElementById('preloader');
 const plPercent = document.getElementById('pl-percent');
-let pct = 0;
-const plInterval = setInterval(()=>{
-  pct += Math.random()*18;
-  if(pct>=100){pct=100; clearInterval(plInterval);
-    setTimeout(()=>preloader.classList.add('hide'), 350);
-  }
-  plPercent.textContent = Math.floor(pct)+'%';
-}, 180);
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let preloaderDone = false;
+function hidePreloader(){
+  if(preloaderDone) return;
+  preloaderDone = true;
+  plPercent.textContent = '100%';
+  preloader.classList.add('hide');
+}
+if(document.readyState === 'complete') hidePreloader();
+else window.addEventListener('load', hidePreloader);
+setTimeout(hidePreloader, 600); // never keep visitors waiting longer than this
+
+/* ---------- Copy email ---------- */
+const copyBtn = document.getElementById('copyEmail');
+if(copyBtn){
+  copyBtn.addEventListener('click', async ()=>{
+    const email = copyBtn.dataset.email;
+    try{ await navigator.clipboard.writeText(email); copyBtn.textContent = 'Copied ✓'; }
+    catch(e){ window.location.href = 'mailto:' + email; return; }
+    setTimeout(()=>{ copyBtn.textContent = 'Copy email'; }, 2000);
+  });
+}
 
 /* ---------- Custom cursor ---------- */
 const cursor = document.getElementById('cursor');
@@ -2768,7 +2869,7 @@ function typeLoop(){
   }
   setTimeout(typeLoop, deleting?40:75);
 }
-typeLoop();
+if(reduceMotion){ typedEl.textContent = roles[0]; } else { typeLoop(); }
 
 /* ---------- Scroll reveal ---------- */
 const revealEls = document.querySelectorAll('.reveal');
@@ -2868,13 +2969,17 @@ document.getElementById('to-top').addEventListener('click', ()=>window.scrollTo(
        RENDERER
        ========================================================= */
 
+    const isSmallScreen = window.matchMedia('(max-width: 900px)').matches;
+    const maxPixelRatio = isSmallScreen ? 1.25 : 2; // phones: fewer pixels, cooler battery
+
     const renderer = new THREE.WebGLRenderer({
         canvas: canvas,
-        antialias: true,
-        alpha: true
+        antialias: !isSmallScreen,
+        alpha: true,
+        powerPreference: 'low-power'
     });
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxPixelRatio));
     renderer.setSize(window.innerWidth, window.innerHeight);
 
 
@@ -3187,7 +3292,7 @@ document.getElementById('to-top').addEventListener('click', ()=>window.scrollTo(
     let currentY = 0;
 
     function animate() {
-        requestAnimationFrame(animate);
+        if (!reduceMotion) requestAnimationFrame(animate);
 
         const time = clock.getElapsedTime();
         const scroll = getScrollFraction();
@@ -3200,8 +3305,9 @@ document.getElementById('to-top').addEventListener('click', ()=>window.scrollTo(
         const pathX = Math.sin(scroll * Math.PI * 2.7) * 2.4;
         const pathY = 1.2 - scroll * 2.8;
 
-        currentX += (pathX - currentX) * 0.045;
-        currentY += (pathY - currentY) * 0.045;
+        const follow = reduceMotion ? 1 : 0.045;
+        currentX += (pathX - currentX) * follow;
+        currentY += (pathY - currentY) * follow;
 
         const newX = currentX + mouseX * 0.45;
         const newY = currentY - mouseY * 0.30;
@@ -3255,10 +3361,12 @@ document.getElementById('to-top').addEventListener('click', ()=>window.scrollTo(
         const height = window.innerHeight;
 
         renderer.setSize(width, height);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxPixelRatio));
 
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
+
+        if (reduceMotion) renderer.render(scene, camera);
     });
 
 })();

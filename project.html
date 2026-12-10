@@ -872,6 +872,29 @@ button{
     }
 }
 
+
+/* ---------- Accessibility: keyboard focus + reduced motion ---------- */
+a:focus-visible, button:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible{
+  outline:2px solid #ffffff;
+  outline-offset:3px;
+  box-shadow:0 0 0 5px rgba(0,0,0,.65);
+  border-radius:4px;
+}
+/* Unfinished posts stay in the code but are hidden until they are written */
+.is-draft{display:none !important;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto !important;}
+  *, *::before, *::after{
+    animation-duration:.01ms !important;
+    animation-delay:0s !important;
+    transition-delay:0s !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+  .reveal{opacity:1 !important; transform:none !important;}
+  #cursor, #cursor-ring{display:none !important;}
+}
 </style>
 </head>
 
@@ -1168,12 +1191,12 @@ const projects = [
 
 
    gallery:[
-    ["Images/Projects/Unseen/Char.jpg", "Character / Gameplay"],
-    ["Images/Projects/Unseen/Char2.jpg", "Character State"],
-    ["Images/Projects/Unseen/drop.jpg", "Drop System"],
-    ["Images/Projects/Unseen/fly.jpg", "Flying Mechanic"],
-    ["Images/Projects/Unseen/fly1.jpg", "Flying Gameplay"],
-    ["Images/Projects/Unseen/pick.jpg", "Pick Up System"]
+    ["Images/Projects/Unseen/Char.webp", "Character / Gameplay"],
+    ["Images/Projects/Unseen/Char2.webp", "Character State"],
+    ["Images/Projects/Unseen/drop.webp", "Drop System"],
+    ["Images/Projects/Unseen/fly.webp", "Flying Mechanic"],
+    ["Images/Projects/Unseen/fly1.webp", "Flying Gameplay"],
+    ["Images/Projects/Unseen/pick.webp", "Pick Up System"]
 ]
 },
 
@@ -1261,10 +1284,10 @@ const projects = [
 
 
     gallery:[
-    ["Images/Projects/Distoria/Climb.png", "Climbing"],
-    ["Images/Projects/Distoria/climb2.png", "Climbing System"],
-    ["Images/Projects/Distoria/Movement Half Life.png", "Movement"],
-    ["Images/Projects/Distoria/Teleport.png", "Teleportation"]
+    ["Images/Projects/Distoria/Climb.webp", "Climbing"],
+    ["Images/Projects/Distoria/climb2.webp", "Climbing System"],
+    ["Images/Projects/Distoria/Movement Half Life.webp", "Movement"],
+    ["Images/Projects/Distoria/Teleport.webp", "Teleportation"]
 ]
 },
 
@@ -1348,12 +1371,12 @@ const projects = [
 
 
     gallery:[
-    ["Images/Projects/LNM/Camera transistion.png", "Camera Transition"],
-    ["Images/Projects/LNM/HAll Way.png", "Hallway Camera"],
-    ["Images/Projects/LNM/Large Area.png", "Large Area Camera"],
-    ["Images/Projects/LNM/Look Around.png", "Look Around"],
-    ["Images/Projects/LNM/Normal Area.png", "Normal Area Camera"],
-    ["Images/Projects/LNM/Vent area.png", "Vent Area"]
+    ["Images/Projects/LNM/Camera transistion.webp", "Camera Transition"],
+    ["Images/Projects/LNM/HAll Way.webp", "Hallway Camera"],
+    ["Images/Projects/LNM/Large Area.webp", "Large Area Camera"],
+    ["Images/Projects/LNM/Look Around.webp", "Look Around"],
+    ["Images/Projects/LNM/Normal Area.webp", "Normal Area Camera"],
+    ["Images/Projects/LNM/Vent area.webp", "Vent Area"]
 ]
 },
 
@@ -1440,10 +1463,10 @@ const projects = [
 
     gallery:[
     ["Images/Projects/GON/Checkpoints.jpg", "Checkpoints"],
-    ["Images/Projects/GON/Endpoint.jpg", "Endpoint"],
-    ["Images/Projects/GON/intro.jpg", "Introduction"],
-    ["Images/Projects/GON/Moving Platform.jpg", "Moving Platform"],
-    ["Images/Projects/GON/Rotating platform.jpg", "Rotating Platform"],
+    ["Images/Projects/GON/Endpoint.webp", "Endpoint"],
+    ["Images/Projects/GON/intro.webp", "Introduction"],
+    ["Images/Projects/GON/Moving Platform.webp", "Moving Platform"],
+    ["Images/Projects/GON/Rotating platform.webp", "Rotating Platform"],
     ["Images/Projects/GON/Sping Platform.jpg", "Spring Platform"]
 ]
 },
@@ -1530,7 +1553,7 @@ const projects = [
 
     gallery:[
 
-        ["Images/Projects/Pot/POT.png", "Poster"],
+        ["Images/Projects/Pot/POT.webp", "Poster"],
         // ["PT","Gameplay"],
 
         // ["25","2.5D Camera"],
@@ -1628,11 +1651,11 @@ const projects = [
 
 
     gallery:[
-    ["Images/Projects/VR/Front View.jpg", "Front View"],
-    ["Images/Projects/VR/Lib2.jpg", "Library"],
-    ["Images/Projects/VR/Library.jpg", "Library Environment"],
-    ["Images/Projects/VR/Roon Interior.jpg", "Room Interior"],
-    ["Images/Projects/VR/scl Outer.jpg", "School Exterior"],
+    ["Images/Projects/VR/Front View.webp", "Front View"],
+    ["Images/Projects/VR/Lib2.webp", "Library"],
+    ["Images/Projects/VR/Library.webp", "Library Environment"],
+    ["Images/Projects/VR/Roon Interior.webp", "Room Interior"],
+    ["Images/Projects/VR/scl Outer.webp", "School Exterior"],
     ["Images/Projects/VR/SonaVR.jpg", "Sona VR"],
     ["Images/Projects/VR/Toilet.jpg", "Toilet Environment"]
 ]
@@ -1649,7 +1672,7 @@ const params =
     new URLSearchParams(location.search);
 
 let activeId =
-    params.get("project") || "unseen";
+    params.get("project") || projects[0].id;
 
 
 /* =========================================================
